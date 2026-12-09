@@ -1,4 +1,4 @@
-# USB 定位
+<img width="1850" height="344" alt="image" src="https://github.com/user-attachments/assets/b785af54-3ec6-48ba-ad21-8fbf5c336cfb" /># USB 定位
 
 在 Mac 上搜索地址，通过 USB 为自己的 iPhone 设置单点模拟位置。用完可以恢复真实定位。
 
@@ -6,7 +6,7 @@
 
 解压 ZIP 后打开 `USBLocation-1.1.app`。此下载包适用于 Apple 芯片 Mac。 [下载 USBLocation-1.1.zip](https://github.com/MaLianLaoNanRen/usb-location/releases/download/v1.1/USBLocation-1.1.zip) · [版本说明](https://github.com/MaLianLaoNanRen/usb-location/releases/tag/v1.1)
 
-应用使用临时签名，未经 Apple 公证。首次打开时，macOS 可能要求手动确认。 [Apple 支持说明](https://support.apple.com/en-us/102445)
+应用使用临时签名，未经 Apple 公证。首次打开时，macOS 可能要求手动确认，到“设置-隐私与安全”里点“仍要打开”。 [Apple 支持说明](https://support.apple.com/en-us/102445)
 
 ## 使用条件
 
