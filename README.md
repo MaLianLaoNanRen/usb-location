@@ -1,5 +1,3 @@
-<img width="1850" height="344" alt="image" src="https://github.com/user-attachments/assets/b785af54-3ec6-48ba-ad21-8fbf5c336cfb" /># USB 定位
-
 在 Mac 上搜索地址，通过 USB 为自己的 iPhone 设置单点模拟位置。用完可以恢复真实定位。
 
 ## 下载
