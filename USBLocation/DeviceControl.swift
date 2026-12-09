@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 
 nonisolated struct USBPhone: Identifiable, Sendable {
@@ -38,6 +39,7 @@ nonisolated struct USBPhone: Identifiable, Sendable {
 }
 
 nonisolated enum DeviceError: LocalizedError {
+    case unsupportedXcode
     case invalidDeviceList
     case noPhone
     case disconnected
@@ -47,6 +49,7 @@ nonisolated enum DeviceError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
+        case .unsupportedXcode: "找不到支持 USB 定位的 Xcode。请安装并打开 Xcode 27.2 或更新版本，完成首次设置后再点「检测设备」。"
         case .invalidDeviceList: "无法读取 devicectl 返回的设备列表。"
         case .noPhone: "未找到 USB 连接的 iPhone。请插入数据线、解锁 iPhone 并信任这台 Mac。"
         case .disconnected: "选中的 iPhone 已断开。请重新连接或选择一台设备。"
@@ -57,9 +60,33 @@ nonisolated enum DeviceError: LocalizedError {
     }
 }
 
-nonisolated enum DeviceControl {
+nonisolated struct DeviceControl: Sendable {
+    private let developerDirectory: String?
+
     @concurrent
-    static func phones() async throws -> [USBPhone] {
+    static func resolve() async throws -> DeviceControl {
+        let active = DeviceControl(developerDirectory: nil)
+        if active.supportsLocationSimulation {
+            return active
+        }
+
+        let installations = await MainActor.run {
+            NSWorkspace.shared.urlsForApplications(withBundleIdentifier: "com.apple.dt.Xcode")
+        }
+        let applications = installations + [URL(fileURLWithPath: "/Applications/Xcode.app")]
+        for application in applications {
+            guard Bundle(url: application)?.bundleIdentifier == "com.apple.dt.Xcode" else { continue }
+            let directory = application.appendingPathComponent("Contents/Developer")
+            let candidate = DeviceControl(developerDirectory: directory.path)
+            if candidate.supportsLocationSimulation {
+                return candidate
+            }
+        }
+        throw DeviceError.unsupportedXcode
+    }
+
+    @concurrent
+    func phones() async throws -> [USBPhone] {
         let data = try run(["list", "devices", "--json-output", "-"])
         guard let document = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let result = document["result"] as? [String: Any],
@@ -70,7 +97,7 @@ nonisolated enum DeviceControl {
     }
 
     @concurrent
-    static func set(_ phone: USBPhone, latitude: Double, longitude: Double) async throws {
+    func set(_ phone: USBPhone, latitude: Double, longitude: Double) async throws {
         try run([
             "device", "simulate", "location", "coordinate", "--device", phone.id,
             "--latitude=\(latitude)", "--longitude=\(longitude)"
@@ -78,16 +105,35 @@ nonisolated enum DeviceControl {
     }
 
     @concurrent
-    static func clear(_ phone: USBPhone) async throws {
+    func clear(_ phone: USBPhone) async throws {
         try run(["device", "simulate", "location", "clear", "--device", phone.id])
     }
 
+    private var supportsLocationSimulation: Bool {
+        supportsLocationCommand("coordinate", options: ["--latitude", "--longitude"])
+            && supportsLocationCommand("clear", options: [])
+    }
+
+    private func supportsLocationCommand(_ operation: String, options: [String]) -> Bool {
+        let command = ["device", "simulate", "location", operation]
+        guard let data = try? run(command + ["--help"]) else { return false }
+        let help = String(decoding: data, as: UTF8.self)
+        // Some versions print the parent command's help for an unknown subcommand.
+        let usage = "devicectl \(command.joined(separator: " ")) "
+        return help.contains(usage) && help.contains("--device") && options.allSatisfy(help.contains)
+    }
+
     @discardableResult
-    private static func run(_ arguments: [String]) throws -> Data {
+    private func run(_ arguments: [String]) throws -> Data {
         let process = Process()
         let output = Pipe()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
         process.arguments = ["devicectl"] + arguments + ["--quiet", "--timeout", "15"]
+        if let developerDirectory {
+            var environment = ProcessInfo.processInfo.environment
+            environment["DEVELOPER_DIR"] = developerDirectory
+            process.environment = environment
+        }
         process.standardOutput = output
         process.standardError = output
         try process.run()

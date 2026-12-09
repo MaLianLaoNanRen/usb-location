@@ -275,7 +275,8 @@ struct LocationView: View {
         Task {
             defer { deviceBusy = false }
             do {
-                phones = try await DeviceControl.phones()
+                let deviceControl = try await DeviceControl.resolve()
+                phones = try await deviceControl.phones()
                 let previous = phones.first { $0.id == previousID }
                 let phone = previous ?? (phones.count == 1 ? phones.first : nil)
                 if case .refresh = action {
@@ -297,12 +298,12 @@ struct LocationView: View {
                     break
                 case .set(let place):
                     let coordinate = place.deviceCoordinate
-                    try await DeviceControl.set(
+                    try await deviceControl.set(
                         phone, latitude: coordinate.latitude, longitude: coordinate.longitude
                     )
                     deviceFeedback = Feedback(message: "已设置模拟位置至「\(place.name)」。")
                 case .clear:
-                    try await DeviceControl.clear(phone)
+                    try await deviceControl.clear(phone)
                     deviceFeedback = Feedback(message: "已恢复真实定位。")
                 }
             } catch {
