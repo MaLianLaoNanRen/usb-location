@@ -1,0 +1,195 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AD1100000000000000000001 /* USBLocationApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1200000000000000000001 /* USBLocationApp.swift */; };
+		AD1100000000000000000002 /* LocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1200000000000000000002 /* LocationView.swift */; };
+		AD1100000000000000000003 /* DeviceControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1200000000000000000003 /* DeviceControl.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AD1200000000000000000001 /* USBLocationApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBLocationApp.swift; sourceTree = "<group>"; };
+		AD1200000000000000000002 /* LocationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationView.swift; sourceTree = "<group>"; };
+		AD1200000000000000000003 /* DeviceControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceControl.swift; sourceTree = "<group>"; };
+		AD1200000000000000000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AD1200000000000000000005 /* USBLocation.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = USBLocation.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		AD1300000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				AD1300000000000000000002 /* USBLocation */,
+				AD1300000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AD1300000000000000000002 /* USBLocation */ = {
+			isa = PBXGroup;
+			children = (
+				AD1200000000000000000001 /* USBLocationApp.swift */,
+				AD1200000000000000000002 /* LocationView.swift */,
+				AD1200000000000000000003 /* DeviceControl.swift */,
+				AD1200000000000000000004 /* Info.plist */,
+			);
+			path = USBLocation;
+			sourceTree = "<group>";
+		};
+		AD1300000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AD1200000000000000000005 /* USBLocation.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AD1400000000000000000001 /* USBLocation */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AD1800000000000000000002 /* Build configuration list for PBXNativeTarget "USBLocation" */;
+			buildPhases = (
+				AD1500000000000000000001 /* Sources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = USBLocation;
+			productName = USBLocation;
+			productReference = AD1200000000000000000005 /* USBLocation.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AD1600000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					AD1400000000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = AD1800000000000000000001 /* Build configuration list for PBXProject "USBLocation" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = AD1300000000000000000001;
+			productRefGroup = AD1300000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AD1400000000000000000001 /* USBLocation */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AD1500000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AD1100000000000000000001 /* USBLocationApp.swift in Sources */,
+				AD1100000000000000000002 /* LocationView.swift in Sources */,
+				AD1100000000000000000003 /* DeviceControl.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AD1700000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AD1700000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		AD1700000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = USBLocation/Info.plist;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = local.usblocation.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		AD1700000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = USBLocation/Info.plist;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = local.usblocation.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AD1800000000000000000001 /* Build configuration list for PBXProject "USBLocation" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AD1700000000000000000001 /* Debug */,
+				AD1700000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AD1800000000000000000002 /* Build configuration list for PBXNativeTarget "USBLocation" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AD1700000000000000000003 /* Debug */,
+				AD1700000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AD1600000000000000000001 /* Project object */;
+}
