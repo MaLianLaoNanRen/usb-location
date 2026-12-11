@@ -9,7 +9,47 @@
 		AD1100000000000000000001 /* USBLocationApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1200000000000000000001 /* USBLocationApp.swift */; };
 		AD1100000000000000000002 /* LocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1200000000000000000002 /* LocationView.swift */; };
 		AD1100000000000000000003 /* DeviceControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1200000000000000000003 /* DeviceControl.swift */; };
+		AD1100000000000000000004 /* MainlandMapCoordinates.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1200000000000000000006 /* MainlandMapCoordinates.swift */; };
+		BD0100000000000000000001 /* USBLocationMobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0200000000000000000001 /* USBLocationMobileApp.swift */; };
+		BD0100000000000000000002 /* MobileLocationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0200000000000000000002 /* MobileLocationController.swift */; };
+		BD0100000000000000000003 /* DeveloperLocationSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0200000000000000000003 /* DeveloperLocationSession.swift */; };
+		BD0100000000000000000004 /* DeveloperTunnel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0200000000000000000004 /* DeveloperTunnel.swift */; };
+		BD0100000000000000000005 /* LocalDevicePort.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0200000000000000000005 /* LocalDevicePort.swift */; };
+		BD0100000000000000000006 /* PairingRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0200000000000000000006 /* PairingRecord.swift */; };
+		BD0100000000000000000007 /* MainlandMapCoordinates.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1200000000000000000006 /* MainlandMapCoordinates.swift */; };
+		BD0100000000000000000008 /* SessionAddress.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0200000000000000000015 /* SessionAddress.swift */; };
+		BD0100000000000000000015 /* SessionAddress.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0200000000000000000015 /* SessionAddress.swift */; };
+		BD0100000000000000000016 /* PacketTunnelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0200000000000000000016 /* PacketTunnelProvider.swift */; };
+		BD0100000000000000000017 /* DeveloperPacket.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0200000000000000000017 /* DeveloperPacket.swift */; };
+		BD010000000000000000000A /* IDevice.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = BD020000000000000000000A /* IDevice.xcframework */; };
+		BD010000000000000000000D /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = BD020000000000000000000D /* THIRD_PARTY_NOTICES.md */; };
+		BD010000000000000000000E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BD020000000000000000000E /* Assets.xcassets */; };
+		BD010000000000000000000C /* USBLocationTunnel.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = BD020000000000000000000C /* USBLocationTunnel.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BD0600000000000000000002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AD1600000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BD0400000000000000000002;
+			remoteInfo = USBLocationTunnel;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		BD0500000000000000000005 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			name = "Embed App Extensions";
+			files = (
+				BD010000000000000000000C /* USBLocationTunnel.appex in Embed App Extensions */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		AD1200000000000000000001 /* USBLocationApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBLocationApp.swift; sourceTree = "<group>"; };
@@ -17,13 +57,46 @@
 		AD1200000000000000000003 /* DeviceControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceControl.swift; sourceTree = "<group>"; };
 		AD1200000000000000000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AD1200000000000000000005 /* USBLocation.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = USBLocation.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AD1200000000000000000006 /* MainlandMapCoordinates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainlandMapCoordinates.swift; sourceTree = "<group>"; };
+		BD0200000000000000000001 /* USBLocationMobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBLocationMobileApp.swift; sourceTree = "<group>"; };
+		BD0200000000000000000002 /* MobileLocationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileLocationController.swift; sourceTree = "<group>"; };
+		BD0200000000000000000003 /* DeveloperLocationSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperLocationSession.swift; sourceTree = "<group>"; };
+		BD0200000000000000000004 /* DeveloperTunnel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperTunnel.swift; sourceTree = "<group>"; };
+		BD0200000000000000000005 /* LocalDevicePort.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalDevicePort.swift; sourceTree = "<group>"; };
+		BD0200000000000000000006 /* PairingRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingRecord.swift; sourceTree = "<group>"; };
+		BD0200000000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BD0200000000000000000008 /* USBLocationMobile.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = USBLocationMobile.entitlements; sourceTree = "<group>"; };
+		BD0200000000000000000009 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		BD020000000000000000000D /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = THIRD_PARTY_NOTICES.md; sourceTree = "<group>"; };
+		BD020000000000000000000E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BD0200000000000000000015 /* SessionAddress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionAddress.swift; sourceTree = "<group>"; };
+		BD0200000000000000000016 /* PacketTunnelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacketTunnelProvider.swift; sourceTree = "<group>"; };
+		BD0200000000000000000017 /* DeveloperPacket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperPacket.swift; sourceTree = "<group>"; };
+		BD0200000000000000000018 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BD0200000000000000000019 /* USBLocationTunnel.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = USBLocationTunnel.entitlements; sourceTree = "<group>"; };
+		BD020000000000000000000A /* IDevice.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = Vendor/IDevice.xcframework; sourceTree = "<group>"; };
+		BD020000000000000000000B /* USBLocationMobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = USBLocationMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BD020000000000000000000C /* USBLocationTunnel.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = USBLocationTunnel.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		BD0500000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BD010000000000000000000A /* IDevice.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		AD1300000000000000000001 = {
 			isa = PBXGroup;
 			children = (
 				AD1300000000000000000002 /* USBLocation */,
+				BD0300000000000000000001 /* USBLocationMobile */,
+				BD0300000000000000000002 /* USBLocationTunnel */,
 				AD1300000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -34,6 +107,7 @@
 				AD1200000000000000000001 /* USBLocationApp.swift */,
 				AD1200000000000000000002 /* LocationView.swift */,
 				AD1200000000000000000003 /* DeviceControl.swift */,
+				AD1200000000000000000006 /* MainlandMapCoordinates.swift */,
 				AD1200000000000000000004 /* Info.plist */,
 			);
 			path = USBLocation;
@@ -43,8 +117,41 @@
 			isa = PBXGroup;
 			children = (
 				AD1200000000000000000005 /* USBLocation.app */,
+				BD020000000000000000000B /* USBLocationMobile.app */,
+				BD020000000000000000000C /* USBLocationTunnel.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		BD0300000000000000000001 /* USBLocationMobile */ = {
+			isa = PBXGroup;
+			children = (
+				BD0200000000000000000001 /* USBLocationMobileApp.swift */,
+				BD0200000000000000000002 /* MobileLocationController.swift */,
+				BD0200000000000000000003 /* DeveloperLocationSession.swift */,
+				BD0200000000000000000004 /* DeveloperTunnel.swift */,
+				BD0200000000000000000005 /* LocalDevicePort.swift */,
+				BD0200000000000000000006 /* PairingRecord.swift */,
+				BD0200000000000000000007 /* Info.plist */,
+				BD0200000000000000000008 /* USBLocationMobile.entitlements */,
+				BD0200000000000000000009 /* Config.xcconfig */,
+				BD020000000000000000000D /* THIRD_PARTY_NOTICES.md */,
+				BD020000000000000000000E /* Assets.xcassets */,
+				BD020000000000000000000A /* IDevice.xcframework */,
+			);
+			path = USBLocationMobile;
+			sourceTree = "<group>";
+		};
+		BD0300000000000000000002 /* USBLocationTunnel */ = {
+			isa = PBXGroup;
+			children = (
+				BD0200000000000000000015 /* SessionAddress.swift */,
+				BD0200000000000000000016 /* PacketTunnelProvider.swift */,
+				BD0200000000000000000017 /* DeveloperPacket.swift */,
+				BD0200000000000000000018 /* Info.plist */,
+				BD0200000000000000000019 /* USBLocationTunnel.entitlements */,
+			);
+			path = USBLocationTunnel;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -63,6 +170,35 @@
 			productReference = AD1200000000000000000005 /* USBLocation.app */;
 			productType = "com.apple.product-type.application";
 		};
+		BD0400000000000000000001 /* USBLocationMobile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BD0800000000000000000001 /* Build configuration list for PBXNativeTarget "USBLocationMobile" */;
+			buildPhases = (
+				BD0500000000000000000001 /* Sources */,
+				BD0500000000000000000003 /* Frameworks */,
+				BD0500000000000000000004 /* Resources */,
+				BD0500000000000000000005 /* Embed App Extensions */,
+			);
+			buildRules = ();
+			dependencies = (BD0600000000000000000001 /* PBXTargetDependency */, );
+			name = USBLocationMobile;
+			productName = USBLocationMobile;
+			productReference = BD020000000000000000000B /* USBLocationMobile.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BD0400000000000000000002 /* USBLocationTunnel */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BD0800000000000000000002 /* Build configuration list for PBXNativeTarget "USBLocationTunnel" */;
+			buildPhases = (
+				BD0500000000000000000002 /* Sources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = USBLocationTunnel;
+			productName = USBLocationTunnel;
+			productReference = BD020000000000000000000C /* USBLocationTunnel.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -75,6 +211,20 @@
 				TargetAttributes = {
 					AD1400000000000000000001 = {
 						CreatedOnToolsVersion = 27.2;
+					};
+					BD0400000000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
+						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							com.apple.NetworkExtensions.iOS = {enabled = 1; };
+						};
+					};
+					BD0400000000000000000002 = {
+						CreatedOnToolsVersion = 27.2;
+						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							com.apple.NetworkExtensions.iOS = {enabled = 1; };
+						};
 					};
 				};
 			};
@@ -92,9 +242,23 @@
 			projectRoot = "";
 			targets = (
 				AD1400000000000000000001 /* USBLocation */,
+				BD0400000000000000000001 /* USBLocationMobile */,
+				BD0400000000000000000002 /* USBLocationTunnel */,
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BD0500000000000000000004 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BD010000000000000000000D /* THIRD_PARTY_NOTICES.md in Resources */,
+				BD010000000000000000000E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		AD1500000000000000000001 /* Sources */ = {
@@ -104,10 +268,44 @@
 				AD1100000000000000000001 /* USBLocationApp.swift in Sources */,
 				AD1100000000000000000002 /* LocationView.swift in Sources */,
 				AD1100000000000000000003 /* DeviceControl.swift in Sources */,
+				AD1100000000000000000004 /* MainlandMapCoordinates.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BD0500000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BD0100000000000000000001 /* USBLocationMobileApp.swift in Sources */,
+				BD0100000000000000000002 /* MobileLocationController.swift in Sources */,
+				BD0100000000000000000003 /* DeveloperLocationSession.swift in Sources */,
+				BD0100000000000000000004 /* DeveloperTunnel.swift in Sources */,
+				BD0100000000000000000005 /* LocalDevicePort.swift in Sources */,
+				BD0100000000000000000006 /* PairingRecord.swift in Sources */,
+				BD0100000000000000000007 /* MainlandMapCoordinates.swift in Sources */,
+				BD0100000000000000000008 /* SessionAddress.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BD0500000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BD0100000000000000000015 /* SessionAddress.swift in Sources */,
+				BD0100000000000000000016 /* PacketTunnelProvider.swift in Sources */,
+				BD0100000000000000000017 /* DeveloperPacket.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BD0600000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BD0400000000000000000002 /* USBLocationTunnel */;
+			targetProxy = BD0600000000000000000002 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		AD1700000000000000000001 /* Debug */ = {
@@ -171,6 +369,64 @@
 			};
 			name = Release;
 		};
+		BD0700000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BD0200000000000000000009 /* Config.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = USBLocationMobile/USBLocationMobile.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = USBLocationMobile/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(USBLOCATION_IOS_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		BD0700000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BD0200000000000000000009 /* Config.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = USBLocationMobile/USBLocationMobile.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = USBLocationMobile/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(USBLOCATION_IOS_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+		BD0700000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BD0200000000000000000009 /* Config.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = USBLocationTunnel/USBLocationTunnel.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = USBLocationTunnel/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(USBLOCATION_IOS_BUNDLE_ID).tunnel";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		BD0700000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BD0200000000000000000009 /* Config.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = USBLocationTunnel/USBLocationTunnel.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = USBLocationTunnel/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(USBLOCATION_IOS_BUNDLE_ID).tunnel";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -188,6 +444,24 @@
 			buildConfigurations = (
 				AD1700000000000000000003 /* Debug */,
 				AD1700000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BD0800000000000000000001 /* Build configuration list for PBXNativeTarget "USBLocationMobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BD0700000000000000000001 /* Debug */,
+				BD0700000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BD0800000000000000000002 /* Build configuration list for PBXNativeTarget "USBLocationTunnel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BD0700000000000000000003 /* Debug */,
+				BD0700000000000000000004 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

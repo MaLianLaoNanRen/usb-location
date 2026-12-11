@@ -29,3 +29,21 @@
 ## 从源码运行
 
 用 Xcode 打开 `USBLocation.xcodeproj`，选择 `USBLocation` scheme 和 `My Mac`，按 `⌘R` 运行。项目使用 SwiftUI、MapKit 和 Xcode 自带的 `devicectl`。
+
+## iPhone 版
+
+`USBLocationMobile` 在 iPhone 上提供地图选点、地点搜索、设置及清除单点模拟定位。目标系统为 iOS 17.4 或更新版本。首次用 Mac 安装并准备真机，之后在 Wi‑Fi 下从手机建立开发者定位会话。会话断开后，打开 Apple 地图确认系统已恢复实际定位。
+
+### 在 Mac 上安装
+
+1. 使用 Xcode 27.2，连接并解锁自己的 iPhone。在 iPhone 信任 Mac 并启用开发者模式。在 Xcode 的「Window → Devices and Simulators」等待设备准备完成。系统更新或重启后，若定位服务提示缺少开发者镜像，可以在 Xcode 中重新准备设备。
+2. 在仓库根目录运行 `bash scripts/prepare-ios.sh`。脚本从 GitHub 下载并校验 `idevice` v0.1.68。下载约 204 MiB。也可以给脚本传入同一个发布 ZIP 的本地路径。
+3. 打开 `USBLocation.xcodeproj`，在 `USBLocationMobile/Config.xcconfig` 把 `USBLOCATION_IOS_BUNDLE_ID` 改成你自己的唯一标识。给 `USBLocationMobile` 和 `USBLocationTunnel` 两个 target 选择同一个付费 Apple Developer Team。两者的签名配置都需要包含 **Network Extensions → Packet Tunnel** 能力。
+4. 选择 `USBLocationMobile` scheme 和已连接的 iPhone，按 `⌘R`。在 Mac 上用 [idevice_pair](https://github.com/jkcoxson/idevice_pair/releases) 为已授权的这台 iPhone 导出 **RPPairing** 记录。将文件传到 iPhone，从「配对 → 导入配对文件」选择它。App 将其保存在仅这台设备可访问的钥匙串中。
+
+### 拔线验证
+
+1. 拔掉 USB 并连上 Wi‑Fi。搜索地点或在地图上点选，核对显示的发送坐标，然后点「设置位置」。首次使用时，按系统提示授权本地网络和 VPN。位置权限用于核对系统定位并在切到地图时保持会话。
+2. 打开 Apple 地图，确认蓝点移到目标地点。回到 USB 定位点「恢复真实定位」，再确认蓝点返回实际位置。搜索或点选识别为中国大陆的坐标会先转换为 WGS‑84。
+
+本机隧道只用于定位会话。启动它时，系统可能暂停正在运行的其他 VPN。定位依赖开发者配对、真机准备及会话连接，适用版本和后台保持时间以各机型实测为准。
